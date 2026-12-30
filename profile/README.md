@@ -1,8 +1,8 @@
-# Blood-Libs — Pure Blood Libraries (`v0.0.26`)
+# Blood-Libs — 100 Pure Blood Libraries (`v0.0.26`)
 
-Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports and standards-compliant libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, verified end-to-end via live remote `blood pkg add`, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
+Independent, capability-free (**`caps: []`**), zero-**`unsafe`** libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, verified end-to-end via live remote `blood pkg add`, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
 
-- **70 libraries** · `967` `.blood` files · **`518,494` LOC** · **`70/70` GitHub Actions LLVM CI green** · **`70/70` live remote `blood pkg add` E2E verified** · `0` lint findings · `0 unsafe` · `caps: []` · **0% overlap** with Blood's official `pkg/` registry.
+- **100 libraries** · `1,315` `.blood` files · **`699,524` LOC** · **`100/100` GitHub Actions LLVM CI green** · **`100/100` live remote `blood pkg add` E2E verified** · `0` lint findings · `0 unsafe` · `caps: []` · **0% overlap** with Blood's official `pkg/` registry.
 - **Reproducible benchmarks vs Rust `1.101`** (Native x86_64 + WASM32 + size + RSS + FNV-1a parity): [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks).
 
 ## Benchmarked Libraries (#01–#30 · Measured vs Rust `1.101` on Ryzen 9 9950X3D)
@@ -13,7 +13,7 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports and stand
 | 02 | [**`jsonschema`**](https://github.com/Blood-Libs/jsonschema) | `v0.2.0` | `github:Blood-Libs/jsonschema@v0.2.0` | `Stranger6667/jsonschema` 0.68.0 | MIT | **Blood 1.77×** | 292.8 KiB *(Rust N/A)* |
 | 03 | [**`cel`**](https://github.com/Blood-Libs/cel) | `v0.2.0` | `github:Blood-Libs/cel@v0.2.0` | `cel-rust/cel-rust` 0.16.0 | MIT | **Blood 3.49×** | 264.9 KiB (-46%) |
 | 04 | [**`xlsx`**](https://github.com/Blood-Libs/xlsx) | `v0.2.0` | `github:Blood-Libs/xlsx@v0.2.0` | `calamine` 0.41.0 + `rust_xlsxwriter` 0.107.0 | MIT | **Blood 1.24×** | 214.3 KiB *(Rust N/A)* |
-| 05 | [**`mail-parser`**](https://github.com/Blood-Libs/mail-parser) | `v0.2.2` | `github:Blood-Libs/mail-parser@v0.2.2 --name mail_parser` | `stalwartlabs/mail-parser` 1.1.2 | Apache-2.0 | Rust 1.11× *(v0.2.1; v0.2.2 SIMD queued)* | 77.9 KiB (-36%) |
+| 05 | [**`mail-parser`**](https://github.com/Blood-Libs/mail-parser) | `v0.2.2` | `github:Blood-Libs/mail-parser@v0.2.2 --name mail_parser` | `stalwartlabs/mail-parser` 1.1.2 | Apache-2.0 | Rust 1.02× *(0.691 vs 0.680 ms)* | 81.4 KiB (-33%) |
 | 06 | [**`web-feeds`**](https://github.com/Blood-Libs/web-feeds) | `v0.2.0` | `github:Blood-Libs/web-feeds@v0.2.0 --name web_feeds` | `feed-rs` 3.1.1 + `texting_robots` 0.2.2 | MIT | **Blood 4.99×** | 177.4 KiB *(Rust N/A)* |
 | 07 | [**`sqlparser`**](https://github.com/Blood-Libs/sqlparser) | `v0.2.0` | `github:Blood-Libs/sqlparser@v0.2.0` | `apache/datafusion-sqlparser-rs` 0.64.0 | Apache-2.0 | **Blood 6.53×** | 56.8 KiB (-88%) |
 | 08 | [**`taffy`**](https://github.com/Blood-Libs/taffy) | `v0.2.0` | `github:Blood-Libs/taffy@v0.2.0` | `DioxusLabs/taffy` 0.17.0 | MIT | **Blood 1.18×** | 49.7 KiB (-48%) |
@@ -33,24 +33,25 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports and stand
 | 22 | [**`fst`**](https://github.com/Blood-Libs/fst) | `v0.2.0` | `github:Blood-Libs/fst@v0.2.0` | `BurntSushi/fst` 0.4.7 | MIT | **Blood 2.34×** | 60.7 KiB (16%) |
 | 23 | [**`jsonpath`**](https://github.com/Blood-Libs/jsonpath) | `v0.1.0` | `github:Blood-Libs/jsonpath@v0.1.0` | `serde_json_path` 0.7.2 + `json-patch` 5.0.0 | MIT | **Blood 10.53×** | 222.3 KiB (-37%) |
 | 24 | [**`uuid-ulid`**](https://github.com/Blood-Libs/uuid-ulid) | `v0.1.0` | `github:Blood-Libs/uuid-ulid@v0.1.0 --name uuid_ulid` | `uuid-rs/uuid` 1.30 + `dylanhart/ulid-rs` 3.0 | MIT | **Blood 1.26×** | 10.1 KiB (-21%) |
-| 25 | [**`zstd`**](https://github.com/Blood-Libs/zstd) | `v0.2.0` | `github:Blood-Libs/zstd@v0.2.0` | `KillingSpark/zstd-rs` (`ruzstd` 0.9.2) | MIT | Rust 1.04× *(v0.1.0; v0.2.0 SIMD queued)* | 23.2 KiB (-50%) |
+| 25 | [**`zstd`**](https://github.com/Blood-Libs/zstd) | `v0.2.0` | `github:Blood-Libs/zstd@v0.2.0` | `KillingSpark/zstd-rs` (`ruzstd` 0.9.2) | MIT | **Blood 2.56×** | 24.7 KiB (-47%) |
 | 26 | [**`fluent`**](https://github.com/Blood-Libs/fluent) | `v0.1.0` | `github:Blood-Libs/fluent@v0.1.0` | `projectfluent/fluent-rs` (`fluent-bundle` 0.16.0) | Apache-2.0 | **Blood 1.12×** | 78.5 KiB (13%) |
-| 27 | [**`unicode-text`**](https://github.com/Blood-Libs/unicode-text) | `v0.2.0` | `github:Blood-Libs/unicode-text@v0.2.0 --name unicode_text` | `unicode-segmentation` 1.14 + `unicode-normalization` 0.1.26 + `unicode-width` 0.2.3 | MIT | Rust 1.12× *(v0.1.0; v0.2.0 4.83× trie queued)* | 99.5 KiB (-12%) |
+| 27 | [**`unicode-text`**](https://github.com/Blood-Libs/unicode-text) | `v0.2.0` | `github:Blood-Libs/unicode-text@v0.2.0 --name unicode_text` | `unicode-segmentation` + `unicode-normalization` + `unicode-width` | MIT | **Blood 3.19×** | 85.8 KiB (-24%) |
 | 28 | [**`kdl`**](https://github.com/Blood-Libs/kdl) | `v0.1.0` | `github:Blood-Libs/kdl@v0.1.0` | `kdl-org/kdl-rs` 6.7.1 | Apache-2.0 | **Blood 26.99×** | 57.7 KiB (-32%) |
 | 29 | [**`crdt`**](https://github.com/Blood-Libs/crdt) | `v0.1.0` | `github:Blood-Libs/crdt@v0.1.0` | `rust-crdt/rust-crdt` (`crdts` 7.3.2) | Apache-2.0 | **Blood 1.29×** | 26.6 KiB (3%) |
 | 30 | [**`promql`**](https://github.com/Blood-Libs/promql) | `v0.1.0` | `github:Blood-Libs/promql@v0.1.0` | `GreptimeTeam/promql-parser` 0.11.2 | Apache-2.0 | **Blood 3.82×** | 215.6 KiB *(Rust N/A)* |
 
 ### Headline Benchmark Findings (#01–#30 · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
 
-- **Native x86_64 speed:** Blood wins **27/30** overall (geometric mean: **Blood 2.33× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **13/14** (**Blood 2.01× faster** geometric mean — a **2.41×** speedup over `v0.1.0`!). *(SIMD/trie upgrades for `mail-parser v0.2.2`, `zstd v0.2.0`, and `unicode-text v0.2.0` are already published & CI-green; Ryzen re-benchmarks are queued.)*
-- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 30/30 (100%)** vs **Rust 24/30 (80%)** — 6 Rust crates require `wasm-bindgen` / fail freestanding. On the 24 shared WASM pairs, Blood wins **16/24** (geometric mean: **Blood 1.88× faster**).
-- **Binary & WASM size:** Blood is smaller on **29/30 native ELFs** (**-54%** geometric mean) and **20/24 shared WASM modules** (**-40%** geometric mean on `size + wasm-opt -Oz` gzip, down to `10.1 KiB` for `uuid-ulid`, `13.3 KiB` for `qrcode`, and `19.2 KiB` for `geo-rstar`).
-- **Peak RSS:** Blood uses less memory on **29/30** libraries (**-29%** geometric mean).
+- **Native x86_64 speed:** Blood wins **29/30** on Waves 1–3 after the `v0.2.0` SIMD/trie upgrades (`25-zstd` flipped to **Blood 2.56×**, `27-unicode-text` flipped to **Blood 3.19×**, `05-mail-parser v0.2.2` narrowed to `0.691ms` vs `0.680ms` / `1.02×`).
+- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 30/30 (100%)** vs **Rust 24/30 (80%)** — 6 Rust crates require `wasm-bindgen` / fail freestanding. On the 24 shared WASM pairs, Blood wins **18/24** (including **2.44×** on `zstd` and **3.42×** on `unicode-text`!).
+- **Binary & WASM size:** Blood is smaller on **29/30 native ELFs** and **20/24 shared WASM modules** (down to `10.1 KiB` for `uuid-ulid`, `13.3 KiB` for `qrcode`, `19.2 KiB` for `geo-rstar`, and `24.7 KiB` for `zstd`).
+- **Peak RSS:** Blood uses less memory on **29/30** libraries.
 
-## Newly Published Libraries (#31–#70 · Waves 4–8 · 40/40 LLVM CI Green, Ryzen Benchmarks Queued)
+## Libraries #31–#100 (Waves 4–12 · 70/70 LLVM CI Green & `blood pkg add` Verified — Ryzen Benchmarks Rolling Now)
 
 | # | Package | Version | Install (`blood pkg add`) | Upstream / Standard Reference | License | Description |
 |---|---|---|---|---|---|---|
+| 30 | [**`promql`**](https://github.com/Blood-Libs/promql) | `v0.1.0` | `github:Blood-Libs/promql@v0.1.0` | `GreptimeTeam/promql-parser` 0.11.2 | Apache-2.0 | **Blood 3.82×** | 215.6 KiB *(Rust N/A)* |
 | 31 | [**`ron`**](https://github.com/Blood-Libs/ron) | `v0.1.0` | `github:Blood-Libs/ron@v0.1.0` | ron-rs/ron | Apache-2.0 | RON (Rusty Object Notation) parser, AST & pretty serializer |
 | 32 | [**`handlebars`**](https://github.com/Blood-Libs/handlebars) | `v0.1.0` | `github:Blood-Libs/handlebars@v0.1.0` | sunng87/handlebars-rust | MIT | Handlebars templates, partials, helpers & escaping |
 | 33 | [**`calcard`**](https://github.com/Blood-Libs/calcard) | `v0.1.0` | `github:Blood-Libs/calcard@v0.1.0` | stalwartlabs/calcard | Apache-2.0 | RFC 5545 iCalendar, RFC 6350 vCard & RFC 8984 JSCalendar/JSContact |
@@ -91,7 +92,37 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports and stand
 | 68 | [**`syslog-cef`**](https://github.com/Blood-Libs/syslog-cef) | `v0.1.0` | `github:Blood-Libs/syslog-cef@v0.1.0 --name syslog_cef` | RFC 5424/3164 + CEF/LEEF/GELF | MIT | Structured SIEM security log parsers & formatters |
 | 69 | [**`fin-ids`**](https://github.com/Blood-Libs/fin-ids) | `v0.1.0` | `github:Blood-Libs/fin-ids@v0.1.0 --name fin_ids` | ISO 13616/9362/6166/17442 + RFB | MIT | Zero-alloc financial & commerce ID validators (89 IBANs, BIC, ISIN, LEI, ISBN, CPF/CNPJ) |
 | 70 | [**`bencode-torrent`**](https://github.com/Blood-Libs/bencode-torrent) | `v0.1.0` | `github:Blood-Libs/bencode-torrent@v0.1.0 --name bencode_torrent` | BEP-3 / BEP-9 / BEP-52 | MIT | Zero-alloc Bencode validator, BitTorrent v1/v2/Hybrid .torrent, Merkle & Magnet URI |
+| 71 | [**`starlark`**](https://github.com/Blood-Libs/starlark) | `v0.1.0` | `github:Blood-Libs/starlark@v0.1.0` | facebook/starlark-rust | Apache-2.0 | Starlark (Bazel/Buck2) deterministic Python-like config language & sandboxed evaluator |
+| 72 | [**`http-sfv`**](https://github.com/Blood-Libs/http-sfv) | `v0.1.0` | `github:Blood-Libs/http-sfv@v0.1.0 --name http_sfv` | undef1nd/sfv + IETF HTTPWG | Apache-2.0 | RFC 9651 Structured Field Values (2,162/2,162 HTTPWG tests) + RFC 9110/8288/6265 headers |
+| 73 | [**`dns-wire`**](https://github.com/Blood-Libs/dns-wire) | `v0.1.0` | `github:Blood-Libs/dns-wire@v0.1.0 --name dns_wire` | hickory-dns/hickory-dns | Apache-2.0 | RFC 1035/EDNS0/DNSSEC/SVCB/DoH binary DNS wire codec & Zonefile parser |
+| 74 | [**`wit-parser`**](https://github.com/Blood-Libs/wit-parser) | `v0.1.0` | `github:Blood-Libs/wit-parser@v0.1.0 --name wit_parser` | bytecodealliance/wasm-tools | Apache-2.0 | WebAssembly Component Model WIT (.wit) IDL parser, resolver & Canonical ABI SizeAlign |
+| 75 | [**`cose`**](https://github.com/Blood-Libs/cose) | `v0.1.0` | `github:Blood-Libs/cose@v0.1.0` | google/coset + RFC 9052/9679 | Apache-2.0 | COSE_Sign1/Sign/Mac0/Encrypt0/Key (Ed25519/HMAC/AEAD) & W3C WebAuthn AuthenticatorData |
+| 76 | [**`noodles-bio`**](https://github.com/Blood-Libs/noodles-bio) | `v0.1.0` | `github:Blood-Libs/noodles-bio@v0.1.0 --name noodles_bio` | zaeleus/noodles | MIT | Bioinformatics core parsers & writers: FASTA/FAI, FASTQ Phred, VCF 4.3, GFF3, BED, SAM/CIGAR |
+| 77 | [**`rnix`**](https://github.com/Blood-Libs/rnix) | `v0.1.0` | `github:Blood-Libs/rnix@v0.1.0` | NixOS/rnix-parser | MIT | Nix expression language lossless parser, arena AST, formatter & static linter (NIX001–NIX008) |
+| 78 | [**`openapi`**](https://github.com/Blood-Libs/openapi) | `v0.1.0` | `github:Blood-Libs/openapi@v0.1.0` | glademiller/openapiv3 + OAS 3.1 | Apache-2.0 | OpenAPI 3.0 & 3.1 JSON+YAML parser, RFC 6901 $ref resolver, validator, linter & router |
+| 79 | [**`djot`**](https://github.com/Blood-Libs/djot) | `v0.1.0` | `github:Blood-Libs/djot@v0.1.0` | hellux/jotdown | MIT | Djot markup language parser, attributes, footnotes, tables, smart punctuation & HTML5 renderer |
+| 80 | [**`midly`**](https://github.com/Blood-Libs/midly) | `v0.1.0` | `github:Blood-Libs/midly@v0.1.0` | kovaxis/midly | MIT | Standard MIDI File (SMF 0/1/2), RIFF/RMID, live MIDI wire stream & O(log N) TempoMap |
+| 81 | [**`flexbuffers`**](https://github.com/Blood-Libs/flexbuffers) | `v0.1.0` | `github:Blood-Libs/flexbuffers@v0.1.0` | google/flatbuffers | Apache-2.0 | Google FlexBuffers zero-copy O(log N) binary reader, key/string-dedup builder & JSON bridge |
+| 82 | [**`json-logic`**](https://github.com/Blood-Libs/json-logic) | `v0.1.0` | `github:Blood-Libs/json-logic@v0.1.0 --name json_logic` | GoPlasmatic/datalogic-rs | Apache-2.0 | JSONLogic deterministic business-rules flat-arena compiler, optimizer & trace explainer |
+| 83 | [**`totp-otp`**](https://github.com/Blood-Libs/totp-otp) | `v0.1.0` | `github:Blood-Libs/totp-otp@v0.1.0 --name totp_otp` | constantoine/totp-rs + RFC 6238 | MIT | Constant-time zero-alloc HOTP/TOTP (SHA-1/256/512), otpauth://, Google Auth migration & Steam Guard |
+| 84 | [**`mvt-polyline`**](https://github.com/Blood-Libs/mvt-polyline) | `v0.1.0` | `github:Blood-Libs/mvt-polyline@v0.1.0 --name mvt_polyline` | georust/polyline + MVT v2.1 | Apache-2.0 | Mapbox Vector Tiles v2.1 Protobuf codec, Google Polyline 5/6 & Slippy Tile/Quadkey/Mercator |
+| 85 | [**`ldap-scim`**](https://github.com/Blood-Libs/ldap-scim) | `v0.1.0` | `github:Blood-Libs/ldap-scim@v0.1.0 --name ldap_scim` | IETF RFC 4514/4515/2849/7644 | MIT | Zero-alloc LDAP DN, LDAP Search Filter, LDIF & SCIM 2.0 Filter + PatchOp engine |
+| 86 | [**`vtt-srt`**](https://github.com/Blood-Libs/vtt-srt) | `v0.1.0` | `github:Blood-Libs/vtt-srt@v0.1.0 --name vtt_srt` | W3C WebVTT + SubRip + ASS v4+ | MIT | Subtitle parser, cross-converter, framerate scaler, overlap fixer & CPS validator |
+| 87 | [**`graphviz-dot`**](https://github.com/Blood-Libs/graphviz-dot) | `v0.1.0` | `github:Blood-Libs/graphviz-dot@v0.1.0 --name graphviz_dot` | Graphviz DOT Grammar | MIT | DOT parser (HTML labels/ports/subgraphs), Tarjan SCC/Kahn/BFS analyzer & Mermaid/JSON exporter |
+| 88 | [**`stl-obj-gcode`**](https://github.com/Blood-Libs/stl-obj-gcode) | `v0.1.0` | `github:Blood-Libs/stl-obj-gcode@v0.1.0 --name stl_obj_gcode` | STL + Wavefront OBJ/MTL + RS-274 | MIT | Binary/ASCII STL (volume/area/watertight manifold), OBJ/MTL & G-code print simulator |
+| 89 | [**`fix-protocol`**](https://github.com/Blood-Libs/fix-protocol) | `v0.1.0` | `github:Blood-Libs/fix-protocol@v0.1.0 --name fix_protocol` | FIX 4.2/4.4/5.0/FIXT.1.1 | MIT | Zero-alloc FIX SOH wire framer/checksum, 128-bit FixDecimal, 18 RawData pairs & repeating groups |
+| 90 | [**`dmarc-spf-dkim`**](https://github.com/Blood-Libs/dmarc-spf-dkim) | `v0.1.0` | `github:Blood-Libs/dmarc-spf-dkim@v0.1.0 --name dmarc_spf_dkim` | RFC 7208/6376/8463/7489/8601/8617 | MIT | SPF macros/evaluator, DKIM canonicalizer & RFC 8463 Ed25519 sign/verify, DMARC & ARC |
+| 91 | [**`hl7-v2`**](https://github.com/Blood-Libs/hl7-v2) | `v0.1.0` | `github:Blood-Libs/hl7-v2@v0.1.0 --name hl7_v2` | HL7 v2.x + MLLP | MIT | Clinical healthcare HL7 v2.x parser, zero-alloc MLLP framer, typed segments, ACK & JSON bridge |
+| 92 | [**`edi-x12-edifact`**](https://github.com/Blood-Libs/edi-x12-edifact) | `v0.1.0` | `github:Blood-Libs/edi-x12-edifact@v0.1.0 --name edi_x12_edifact` | ASC X12 + ISO 9735 UN/EDIFACT | MIT | Zero-alloc envelope prober, X12/EDIFACT parser, control-count validator, 997 ACK & JSON bridge |
+| 93 | [**`exif-tiff`**](https://github.com/Blood-Libs/exif-tiff) | `v0.1.0` | `github:Blood-Libs/exif-tiff@v0.1.0 --name exif_tiff` | JEITA Exif 2.32 + TIFF 6.0 + IPTC | MIT | Zero-decode EXIF/TIFF/GPS WGS84/IPTC extractor (JPEG/TIFF/PNG/WebP) & JPEG privacy stripper |
+| 94 | [**`css-syntax`**](https://github.com/Blood-Libs/css-syntax) | `v0.1.0` | `github:Blood-Libs/css-syntax@v0.1.0 --name css_syntax` | W3C CSS Syntax L3 + Selectors L4 | MIT | CSS3 tokenizer/parser, Nesting, Selectors L4 specificity, idempotent minifier & --var resolver |
+| 95 | [**`asciidoc`**](https://github.com/Blood-Libs/asciidoc) | `v0.1.0` | `github:Blood-Libs/asciidoc@v0.1.0` | Eclipse AsciiDoc Spec | MIT | AsciiDoc parser, document attributes/ifdef, admonitions, tables, callouts & HTML5/DocBook5/JSON |
+| 96 | [**`mgrs-utm`**](https://github.com/Blood-Libs/mgrs-utm) | `v0.1.0` | `github:Blood-Libs/mgrs-utm@v0.1.0 --name mgrs_utm` | NGA WGS84 + TM 8358.2 + Vincenty | MIT | 21 zero-alloc geodetic functions: Karney UTM/UPS, MGRS (Norway/Svalbard/polar), Maidenhead & DMS |
+| 97 | [**`mqtt-stomp`**](https://github.com/Blood-Libs/mqtt-stomp) | `v0.1.0` | `github:Blood-Libs/mqtt-stomp@v0.1.0 --name mqtt_stomp` | OASIS MQTT 3.1.1/5.0 + STOMP 1.2 | MIT | All 15 MQTT packets & 27 v5 properties, zero-alloc +/# topic matcher & STOMP 1.2 framing |
+| 98 | [**`sip-sdp`**](https://github.com/Blood-Libs/sip-sdp) | `v0.1.0` | `github:Blood-Libs/sip-sdp@v0.1.0 --name sip_sdp` | IETF RFC 3261 + RFC 8866 WebRTC | MIT | Sans-I/O SIP + Digest Auth (MD5/SHA-256) & WebRTC SDP (ICE/DTLS/BUNDLE/rtpmap/fmtp) |
+| 99 | [**`chess-pgn-fen`**](https://github.com/Blood-Libs/chess-pgn-fen) | `v0.1.0` | `github:Blood-Libs/chess-pgn-fen@v0.1.0 --name chess_pgn_fen` | FIDE + PGN + FEN + UCI + CPW Perft | MIT | Zero-alloc bitboard legal chess engine (all 6 CPW Perft exact), FEN, PGN (SAN/RAV/NAG) & UCI |
+| 100 | [**`wasmi`**](https://github.com/Blood-Libs/wasmi) | `v0.1.0` | `github:Blood-Libs/wasmi@v0.1.0` | W3C WebAssembly 1.0 + wasmi-labs/wasmi | Apache-2.0 | Pure-Blood WebAssembly 1.0 Core sandboxed bytecode interpreter with deterministic fuel metering |
 
 ---
 
-See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, `v0.1.0 → v0.2.0` evolution, methodology, honest caveats, anti-cheat FNV-1a checksums, and Docker reproduction commands.
+See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, methodology, honest caveats, anti-cheat FNV-1a checksums, and Docker reproduction commands.
