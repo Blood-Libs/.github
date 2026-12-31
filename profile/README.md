@@ -2,7 +2,7 @@
 
 Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of foundational open-source libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
 
-- **100 libraries** · `1,321` `.blood` files · **`746,305` LOC** · **`3,716/3,716` native LLVM tests passing** (`200.9s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
+- **108 libraries** · `1,419` `.blood` files · **`789,915` LOC** · **`3,901/3,901` native LLVM tests passing** (`211.5s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
 - **Reproducible benchmarks vs Rust `1.101`** (Native x86_64 + WASM32 + size + RSS + FNV-1a parity): [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks).
 
 ## Packages
@@ -109,12 +109,20 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of founda
 | 98 | [**`sip-sdp`**](https://github.com/Blood-Libs/sip-sdp) | `v0.1.0` | `github:Blood-Libs/sip-sdp@v0.1.0 --name sip_sdp` | `sdp-types` 0.3.2 | MIT | **Blood 2.20×** | 18.8 KiB (-38%) |
 | 99 | [**`chess-pgn-fen`**](https://github.com/Blood-Libs/chess-pgn-fen) | `v0.2.0` | `github:Blood-Libs/chess-pgn-fen@v0.2.0 --name chess_pgn_fen` | `cozy-chess` 0.3.4 | MIT | **Blood 2.72×** | 21.7 KiB (-85%) |
 | 100 | [**`wasmi`**](https://github.com/Blood-Libs/wasmi) | `v0.2.0` | `github:Blood-Libs/wasmi@v0.2.0` | `wasmi` 2.0.6 | Apache-2.0 | Rust 1.06× | 74.9 KiB (-70%) |
+| 101 | [**`bincode`**](https://github.com/Blood-Libs/bincode) | `v0.1.0` | `github:Blood-Libs/bincode@v0.1.0` | `bincode` 2 | MIT | **Blood 1.30×** | 18.3 KiB (+16%) |
+| 102 | [**`hocon`**](https://github.com/Blood-Libs/hocon) | `v0.1.0` | `github:Blood-Libs/hocon@v0.1.0` | `hocon` 0.9.0 | MIT | **Blood 179.86×** | 73.4 KiB *(Rust N/A)* |
+| 103 | [**`rdf-turtle`**](https://github.com/Blood-Libs/rdf-turtle) | `v0.1.0` | `github:Blood-Libs/rdf-turtle@v0.1.0 --name rdf_turtle` | `oxrdf` 0.3.6 + `oxttl` 0.2.6 | MIT | **Blood 4.75×** | 36.6 KiB *(Rust N/A)* |
+| 104 | [**`sparql-parser`**](https://github.com/Blood-Libs/sparql-parser) | `v0.1.0` | `github:Blood-Libs/sparql-parser@v0.1.0 --name sparql_parser` | `spargebra` 0.4.9 | MIT | **Blood 3.72×** | 64.4 KiB *(Rust N/A)* |
+| 105 | [**`nmea-ais`**](https://github.com/Blood-Libs/nmea-ais) | `v0.1.0` | `github:Blood-Libs/nmea-ais@v0.1.0 --name nmea_ais` | `chrono` 0.4 + `nmea` 0.8.0 | MIT | **Blood 2.21×** | 13.0 KiB (-80%) |
+| 106 | [**`gpx-kml`**](https://github.com/Blood-Libs/gpx-kml) | `v0.1.0` | `github:Blood-Libs/gpx-kml@v0.1.0 --name gpx_kml` | `gpx` 0.10.0 + `time` 0.3 | MIT | **Blood 19.82×** | 46.8 KiB (-33%) |
+| 107 | [**`openpgp-wire`**](https://github.com/Blood-Libs/openpgp-wire) | `v0.1.0` | `github:Blood-Libs/openpgp-wire@v0.1.0 --name openpgp_wire` | `pgp` 0.23.1 | MIT | **Blood 2.70×** | 31.3 KiB (-88%) |
+| 108 | [**`pcap-ether`**](https://github.com/Blood-Libs/pcap-ether) | `v0.1.0` | `github:Blood-Libs/pcap-ether@v0.1.0 --name pcap_ether` | `etherparse` 0.21.2 | MIT | Rust 1.06× | 5.1 KiB (-55%) |
 
-## Headline Benchmark Findings (All 100 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
+## Headline Benchmark Findings (All 108 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
 
-- **Native x86_64 speed:** Blood wins **95/100** overall (geometric mean: **Blood 2.40× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
-- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 100/100 (100%)** vs **Rust 87/100 (87%)** — 13 Rust crates require `wasm-bindgen` / fail freestanding. On the 87 shared WASM pairs, Blood wins **72/87** (geometric mean: **Blood 1.89× faster**).
-- **Binary & WASM size:** Blood is smaller on **98/100 native ELFs** (**-54%** geometric mean) and **72/87 shared WASM modules** (**-43%** geometric mean on `size + wasm-opt -Oz` gzip, down to `10.1 KiB` for `uuid-ulid`, `13.3 KiB` for `qrcode`, and `19.2 KiB` for `geo-rstar`).
-- **Peak RSS:** Blood uses less memory on **94/100** libraries (**-25%** geometric mean).
+- **Native x86_64 speed:** Blood wins **102/108** overall (geometric mean: **Blood 2.54× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
+- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 108/108 (100%)** vs **Rust 92/108 (85%)** — 16 Rust crates require `wasm-bindgen` / fail freestanding. On the 92 shared WASM pairs, Blood wins **77/92** (geometric mean: **Blood 1.92× faster**).
+- **Binary & WASM size:** Blood is smaller on **106/108 native ELFs** (**-55%** geometric mean) and **76/92 shared WASM modules** (**-45%** geometric mean on `size + wasm-opt -Oz` gzip, down to `10.1 KiB` for `uuid-ulid`, `13.3 KiB` for `qrcode`, and `19.2 KiB` for `geo-rstar`).
+- **Peak RSS:** Blood uses less memory on **102/108** libraries (**-25%** geometric mean).
 
 See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, `v0.1.0 → v0.2.0` evolution, methodology, honest caveats, anti-cheat checksums, and Docker reproduction commands.
