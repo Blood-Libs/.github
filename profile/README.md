@@ -2,7 +2,7 @@
 
 Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of foundational open-source libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
 
-- **159 libraries** · `1,950` `.blood` files · **`1,060,962` LOC** · **`5,479/5,479` native LLVM tests passing** (`272.4s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
+- **164 libraries** · `1,997` `.blood` files · **`1,086,943` LOC** · **`5,615/5,615` native LLVM tests passing** (`276.7s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
 - **Reproducible benchmarks vs Rust `1.101`** (Native x86_64 + WASM32 + size + RSS + FNV-1a parity): [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks).
 
 ## Packages
@@ -168,12 +168,17 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of founda
 | 157 | [**`rpm-package`**](https://github.com/Blood-Libs/rpm-package) | `v0.1.0` | `github:Blood-Libs/rpm-package@v0.1.0 --name rpm_package` | `rpm` 0.30.2 | Apache-2.0 | **Blood 1.42×** | 5.5 KiB (-79%) |
 | 158 | [**`dxf-cad`**](https://github.com/Blood-Libs/dxf-cad) | `v0.1.0` | `github:Blood-Libs/dxf-cad@v0.1.0 --name dxf_cad` | `dxf` 0.6.2 | MIT | **Blood 3.41×** | 42.0 KiB *(Rust N/A)* |
 | 159 | [**`rtsp-wire`**](https://github.com/Blood-Libs/rtsp-wire) | `v0.1.0` | `github:Blood-Libs/rtsp-wire@v0.1.0 --name rtsp_wire` | `rtsp-types` 0.2.0 | MIT | **Blood 2.06×** | 3.9 KiB (-96%) |
+| 160 | [**`netlink-wire`**](https://github.com/Blood-Libs/netlink-wire) | `v0.1.0` | `github:Blood-Libs/netlink-wire@v0.1.0 --name netlink_wire` | `netlink-packet-core` 1.0.0 | MIT | **Blood 1.02×** | 2.4 KiB (-85%) |
+| 161 | [**`ico-icns`**](https://github.com/Blood-Libs/ico-icns) | `v0.1.0` | `github:Blood-Libs/ico-icns@v0.1.0 --name ico_icns` | `ico` 0.6.0 + `icns` 0.5.0 | MIT | **Blood 1.27×** | 9.6 KiB (-87%) |
+| 162 | [**`exr-hdr`**](https://github.com/Blood-Libs/exr-hdr) | `v0.1.0` | `github:Blood-Libs/exr-hdr@v0.1.0 --name exr_hdr` | `exr` 1.74.3 | MIT | Rust 1.20× | 13.5 KiB (-88%) |
+| 163 | [**`mpeg2ts-wire`**](https://github.com/Blood-Libs/mpeg2ts-wire) | `v0.1.0` | `github:Blood-Libs/mpeg2ts-wire@v0.1.0 --name mpeg2ts_wire` | `mpeg2ts-reader` 0.18.2 | MIT | **Blood 1.06×** | 9.6 KiB (-63%) |
+| 164 | [**`radius-wire`**](https://github.com/Blood-Libs/radius-wire) | `v0.1.0` | `github:Blood-Libs/radius-wire@v0.1.0 --name radius_wire` | `radius` 0.4.0 | MIT | **Blood 2.22×** | 7.1 KiB *(Rust N/A)* |
 
-## Headline Benchmark Findings (All 159 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
+## Headline Benchmark Findings (All 164 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
 
-- **Native x86_64 speed:** Blood wins **153/159** overall (geometric mean: **Blood 2.48× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
-- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 159/159 (100%)** vs **Rust 138/159 (87%)** — 21 Rust crates require `wasm-bindgen` / fail freestanding. On the 138 shared WASM pairs, Blood wins **123/138** (geometric mean: **Blood 2.10× faster**).
-- **Binary & WASM size:** Blood is smaller on **156/159 native ELFs** (**-55%** geometric mean) and **121/138 shared WASM modules** (**-53%** geometric mean on `size + wasm-opt -Oz` gzip, down to `3.0 KiB` (`fix-protocol`), `3.2 KiB` (`coap-wire`), `3.6 KiB` (`las-lidar`)).
-- **Peak RSS:** Blood uses less memory on **152/159** libraries (**-24%** geometric mean).
+- **Native x86_64 speed:** Blood wins **157/164** overall (geometric mean: **Blood 2.42× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
+- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 164/164 (100%)** vs **Rust 142/164 (87%)** — 22 Rust crates require `wasm-bindgen` / fail freestanding. On the 142 shared WASM pairs, Blood wins **126/142** (geometric mean: **Blood 2.06× faster**).
+- **Binary & WASM size:** Blood is smaller on **161/164 native ELFs** (**-55%** geometric mean) and **125/142 shared WASM modules** (**-55%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.4 KiB` (`netlink-wire`), `3.0 KiB` (`fix-protocol`), `3.2 KiB` (`coap-wire`)).
+- **Peak RSS:** Blood uses less memory on **157/164** libraries (**-24%** geometric mean).
 
 See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, `v0.1.0 → v0.2.0` evolution, methodology, honest caveats, anti-cheat checksums, and Docker reproduction commands.
