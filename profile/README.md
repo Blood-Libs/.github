@@ -2,7 +2,7 @@
 
 Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of foundational open-source libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
 
-- **200 libraries** · `2,345` `.blood` files · **`1,297,181` LOC** · **`6,477/6,477` native LLVM tests passing** (`311.0s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
+- **206 libraries** · `2,405` `.blood` files · **`1,331,523` LOC** · **`6,666/6,666` native LLVM tests passing** (`316.9s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
 - **Reproducible benchmarks vs Rust `1.101`** (Native x86_64 + WASM32 + size + RSS + FNV-1a parity): [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks).
 
 ## Packages
@@ -209,12 +209,18 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of founda
 | 198 | [**`proxy-protocol`**](https://github.com/Blood-Libs/proxy-protocol) | `v0.1.0` | `github:Blood-Libs/proxy-protocol@v0.1.0 --name proxy_protocol` | `ppp` 2.3.0 | Apache-2.0 | **Blood 1.17×** | 7.8 KiB (-37%) |
 | 199 | [**`sevenz-archive`**](https://github.com/Blood-Libs/sevenz-archive) | `v0.1.0` | `github:Blood-Libs/sevenz-archive@v0.1.0 --name sevenz_archive` | `sevenz-rust2` 0.30.0 | Apache-2.0 | Rust 1.32× | 30.5 KiB *(Rust N/A)* |
 | 200 | [**`ptp-ieee1588`**](https://github.com/Blood-Libs/ptp-ieee1588) | `v0.1.0` | `github:Blood-Libs/ptp-ieee1588@v0.1.0 --name ptp_ieee1588` | `statime-wire-ptp` 0.2.1 | Apache-2.0 | Rust 1.02× | 3.7 KiB (-61%) |
+| 201 | [**`pmtiles`**](https://github.com/Blood-Libs/pmtiles) | `v0.1.0` | `github:Blood-Libs/pmtiles@v0.1.0` | `pmtiles` 0.28.1 + `bytes` 1.10 | Apache-2.0 | **Blood 1.07×** | 4.1 KiB (-67%) |
+| 202 | [**`osmpbf`**](https://github.com/Blood-Libs/osmpbf) | `v0.1.0` | `github:Blood-Libs/osmpbf@v0.1.0` | `osmpbf` 0.3.8 | Apache-2.0 | **Blood 1.29×** | 13.8 KiB (-63%) |
+| 203 | [**`rtmp-wire`**](https://github.com/Blood-Libs/rtmp-wire) | `v0.1.0` | `github:Blood-Libs/rtmp-wire@v0.1.0 --name rtmp_wire` | `rml_rtmp` 0.8.0 | MIT | **Blood 1.25×** | 10.6 KiB (-44%) |
+| 204 | [**`swf-flash`**](https://github.com/Blood-Libs/swf-flash) | `v0.1.0` | `github:Blood-Libs/swf-flash@v0.1.0 --name swf_flash` | `swf` 0.5.0 | MIT | **Blood 3.26×** | 12.2 KiB (-75%) |
+| 205 | [**`gpt-mbr`**](https://github.com/Blood-Libs/gpt-mbr) | `v0.1.0` | `github:Blood-Libs/gpt-mbr@v0.1.0 --name gpt_mbr` | `bytemuck` 1.4 + `gpt_disk_io` 0.17.0 + `gpt_disk_types` 0.16.1 | Apache-2.0 | **Blood 11.83×** | 9.0 KiB (-23%) |
+| 206 | [**`ntp-wire`**](https://github.com/Blood-Libs/ntp-wire) | `v0.1.0` | `github:Blood-Libs/ntp-wire@v0.1.0 --name ntp_wire` | `rusty_time-core` 0.3.3 | Apache-2.0 | Rust 1.01× | 2.3 KiB (-69%) |
 
-## Headline Benchmark Findings (All 200 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
+## Headline Benchmark Findings (All 206 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
 
-- **Native x86_64 speed:** Blood wins **188/200** overall (geometric mean: **Blood 2.40× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
-- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 200/200 (100%)** vs **Rust 171/200 (86%)** — 29 Rust crates require `wasm-bindgen` / fail freestanding. On the 171 shared WASM pairs, Blood wins **155/171** (geometric mean: **Blood 2.18× faster**).
-- **Binary & WASM size:** Blood is smaller on **197/200 native ELFs** (**-56%** geometric mean) and **154/171 shared WASM modules** (**-59%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.4 KiB` (`netlink-wire`), `3.0 KiB` (`fix-protocol`)).
-- **Peak RSS:** Blood uses less memory on **193/200** libraries (**-25%** geometric mean).
+- **Native x86_64 speed:** Blood wins **193/206** overall (geometric mean: **Blood 2.38× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
+- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 206/206 (100%)** vs **Rust 177/206 (86%)** — 29 Rust crates require `wasm-bindgen` / fail freestanding. On the 177 shared WASM pairs, Blood wins **161/177** (geometric mean: **Blood 2.16× faster**).
+- **Binary & WASM size:** Blood is smaller on **203/206 native ELFs** (**-56%** geometric mean) and **160/177 shared WASM modules** (**-59%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`netlink-wire`)).
+- **Peak RSS:** Blood uses less memory on **199/206** libraries (**-25%** geometric mean).
 
 See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, `v0.1.0 → v0.2.0` evolution, methodology, honest caveats, anti-cheat checksums, and Docker reproduction commands.
