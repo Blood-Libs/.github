@@ -2,7 +2,7 @@
 
 Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of foundational open-source libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
 
-- **228 libraries** · `2,629` `.blood` files · **`1,453,324` LOC** · **`7,393/7,393` native LLVM tests passing** (`338.7s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
+- **237 libraries** · `2,717` `.blood` files · **`1,504,841` LOC** · **`7,750/7,750` native LLVM tests passing** (`347.8s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
 - **Reproducible benchmarks vs Rust `1.101`** (Native x86_64 + WASM32 + size + RSS + FNV-1a parity): [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks).
 
 ## Packages
@@ -237,12 +237,21 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of founda
 | 226 | [**`java-properties`**](https://github.com/Blood-Libs/java-properties) | `v0.1.0` | `github:Blood-Libs/java-properties@v0.1.0 --name java_properties` | `java-properties` 2.0.0 | MIT | **Blood 21.30×** | 6.5 KiB (-98%) |
 | 227 | [**`gettext-po-mo`**](https://github.com/Blood-Libs/gettext-po-mo) | `v0.1.0` | `github:Blood-Libs/gettext-po-mo@v0.1.0 --name gettext_po_mo` | `rspolib` 0.2.0 | MIT | **Blood 6.59×** | 11.1 KiB (-70%) |
 | 228 | [**`cyclonedx-sbom`**](https://github.com/Blood-Libs/cyclonedx-sbom) | `v0.1.0` | `github:Blood-Libs/cyclonedx-sbom@v0.1.0 --name cyclonedx_sbom` | `cyclonedx-bom` 0.9.0 | Apache-2.0 | **Blood 3.03×** | 37.9 KiB (-90%) |
+| 229 | [**`sarif-report`**](https://github.com/Blood-Libs/sarif-report) | `v0.1.0` | `github:Blood-Libs/sarif-report@v0.1.0 --name sarif_report` | `serde-sarif` 0.8.0 | MIT | **Blood 3.56×** | 36.4 KiB (-74%) |
+| 230 | [**`msi-installer`**](https://github.com/Blood-Libs/msi-installer) | `v0.1.0` | `github:Blood-Libs/msi-installer@v0.1.0 --name msi_installer` | `msi` 0.11.1 | MIT | **Blood 1.57×** | 16.5 KiB *(Rust N/A)* |
+| 231 | [**`docx-ooxml`**](https://github.com/Blood-Libs/docx-ooxml) | `v0.1.0` | `github:Blood-Libs/docx-ooxml@v0.1.0 --name docx_ooxml` | `docx-rs` 0.4.22 | MIT | **Blood 5.02×** | 72.6 KiB (-76%) |
+| 232 | [**`git-conventional`**](https://github.com/Blood-Libs/git-conventional) | `v0.1.0` | `github:Blood-Libs/git-conventional@v0.1.0 --name git_conventional` | `git-conventional` 1.1.0 | Apache-2.0 | **Blood 2.25×** | 5.7 KiB (-69%) |
+| 233 | [**`har-archive`**](https://github.com/Blood-Libs/har-archive) | `v0.1.0` | `github:Blood-Libs/har-archive@v0.1.0 --name har_archive` | `har` 0.9.0 | MIT | **Blood 4.15×** | 36.7 KiB (-42%) |
+| 234 | [**`fstab-table`**](https://github.com/Blood-Libs/fstab-table) | `v0.1.0` | `github:Blood-Libs/fstab-table@v0.1.0 --name fstab_table` | `mount-fstab` 0.1.1 | MIT | **Blood 6.89×** | 8.7 KiB (-53%) |
+| 235 | [**`codeowners`**](https://github.com/Blood-Libs/codeowners) | `v0.1.0` | `github:Blood-Libs/codeowners@v0.1.0` | `codeowners` 0.1.3 | MIT | **Blood 20.86×** | 6.6 KiB (-96%) |
+| 236 | [**`ods-spreadsheet`**](https://github.com/Blood-Libs/ods-spreadsheet) | `v0.1.0` | `github:Blood-Libs/ods-spreadsheet@v0.1.0 --name ods_spreadsheet` | `spreadsheet-ods` 1.0.4 | Apache-2.0 | **Blood 2.73×** | 84.4 KiB (-74%) |
+| 237 | [**`opml-outline`**](https://github.com/Blood-Libs/opml-outline) | `v0.1.0` | `github:Blood-Libs/opml-outline@v0.1.0 --name opml_outline` | `opml` 1.1.6 | Apache-2.0 | **Blood 2.93×** | 15.0 KiB (-52%) |
 
-## Headline Benchmark Findings (All 228 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
+## Headline Benchmark Findings (All 237 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
 
-- **Native x86_64 speed:** Blood wins **214/228** overall (geometric mean: **Blood 2.48× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
-- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 228/228 (100%)** vs **Rust 196/228 (86%)** — 32 Rust crates require `wasm-bindgen` / fail freestanding. On the 196 shared WASM pairs, Blood wins **180/196** (geometric mean: **Blood 2.26× faster**).
-- **Binary & WASM size:** Blood is smaller on **225/228 native ELFs** (**-57%** geometric mean) and **179/196 shared WASM modules** (**-60%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`netlink-wire`)).
-- **Peak RSS:** Blood uses less memory on **220/228** libraries (**-25%** geometric mean).
+- **Native x86_64 speed:** Blood wins **223/237** overall (geometric mean: **Blood 2.52× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
+- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 237/237 (100%)** vs **Rust 204/237 (86%)** — 33 Rust crates require `wasm-bindgen` / fail freestanding. On the 204 shared WASM pairs, Blood wins **188/204** (geometric mean: **Blood 2.31× faster**).
+- **Binary & WASM size:** Blood is smaller on **234/237 native ELFs** (**-57%** geometric mean) and **187/204 shared WASM modules** (**-61%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`netlink-wire`)).
+- **Peak RSS:** Blood uses less memory on **229/237** libraries (**-26%** geometric mean).
 
 See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, `v0.1.0 → v0.2.0` evolution, methodology, honest caveats, anti-cheat checksums, and Docker reproduction commands.
