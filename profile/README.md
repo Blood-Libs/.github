@@ -2,7 +2,7 @@
 
 Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of foundational open-source libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
 
-- **148 libraries** · `1,851` `.blood` files · **`1,005,433` LOC** · **`5,055/5,055` native LLVM tests passing** (`263.0s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
+- **159 libraries** · `1,950` `.blood` files · **`1,060,962` LOC** · **`5,479/5,479` native LLVM tests passing** (`272.4s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
 - **Reproducible benchmarks vs Rust `1.101`** (Native x86_64 + WASM32 + size + RSS + FNV-1a parity): [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks).
 
 ## Packages
@@ -157,12 +157,23 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of founda
 | 146 | [**`las-lidar`**](https://github.com/Blood-Libs/las-lidar) | `v0.1.0` | `github:Blood-Libs/las-lidar@v0.1.0 --name las_lidar` | `las` 0.11.3 | MIT | **Blood 2.91×** | 3.6 KiB *(Rust N/A)* |
 | 147 | [**`ebml-mkv`**](https://github.com/Blood-Libs/ebml-mkv) | `v0.1.0` | `github:Blood-Libs/ebml-mkv@v0.1.0 --name ebml_mkv` | `ebml-iterable` 0.7.1 | MIT | **Blood 1.19×** | 6.5 KiB (-76%) |
 | 148 | [**`modbus-wire`**](https://github.com/Blood-Libs/modbus-wire) | `v0.1.0` | `github:Blood-Libs/modbus-wire@v0.1.0 --name modbus_wire` | `rmodbus` 0.13.0 | Apache-2.0 | **Blood 2.16×** | 5.1 KiB (-51%) |
+| 149 | [**`cfb-ole2`**](https://github.com/Blood-Libs/cfb-ole2) | `v0.1.0` | `github:Blood-Libs/cfb-ole2@v0.1.0 --name cfb_ole2` | `cfb` 0.17.0 | MIT | **Blood 1.42×** | 7.3 KiB *(Rust N/A)* |
+| 150 | [**`safetensors`**](https://github.com/Blood-Libs/safetensors) | `v0.1.0` | `github:Blood-Libs/safetensors@v0.1.0` | `safetensors` 0.8.0 | Apache-2.0 | **Blood 2.11×** | 17.5 KiB (-66%) |
+| 151 | [**`ogg-container`**](https://github.com/Blood-Libs/ogg-container) | `v0.1.0` | `github:Blood-Libs/ogg-container@v0.1.0 --name ogg_container` | `ogg` 0.9.2 | MIT | **Blood 1.83×** | 11.0 KiB (-47%) |
+| 152 | [**`python-pickle`**](https://github.com/Blood-Libs/python-pickle) | `v0.1.0` | `github:Blood-Libs/python-pickle@v0.1.0 --name python_pickle` | `serde-pickle` 1.2.0 | MIT | **Blood 2.06×** | 46.2 KiB (-39%) |
+| 153 | [**`npy-tensor`**](https://github.com/Blood-Libs/npy-tensor) | `v0.1.0` | `github:Blood-Libs/npy-tensor@v0.1.0 --name npy_tensor` | `npyz` 0.9.1 | MIT | **Blood 2.49×** | 8.0 KiB (-89%) |
+| 154 | [**`cab-archive`**](https://github.com/Blood-Libs/cab-archive) | `v0.1.0` | `github:Blood-Libs/cab-archive@v0.1.0 --name cab_archive` | `cab` 0.6.0 | MIT | **Blood 4.61×** | 9.6 KiB (-75%) |
+| 155 | [**`ktx2-dds`**](https://github.com/Blood-Libs/ktx2-dds) | `v0.1.0` | `github:Blood-Libs/ktx2-dds@v0.1.0 --name ktx2_dds` | `ktx2` 0.5.0 + `ddsfile` 0.6.0 | Apache-2.0 | **Blood 1.00×** | 5.7 KiB (-66%) |
+| 156 | [**`pdb-debug`**](https://github.com/Blood-Libs/pdb-debug) | `v0.1.0` | `github:Blood-Libs/pdb-debug@v0.1.0 --name pdb_debug` | `pdb` 0.8.0 | MIT | **Blood 1.57×** | 9.0 KiB (-75%) |
+| 157 | [**`rpm-package`**](https://github.com/Blood-Libs/rpm-package) | `v0.1.0` | `github:Blood-Libs/rpm-package@v0.1.0 --name rpm_package` | `rpm` 0.30.2 | Apache-2.0 | **Blood 1.42×** | 5.5 KiB (-79%) |
+| 158 | [**`dxf-cad`**](https://github.com/Blood-Libs/dxf-cad) | `v0.1.0` | `github:Blood-Libs/dxf-cad@v0.1.0 --name dxf_cad` | `dxf` 0.6.2 | MIT | **Blood 3.41×** | 42.0 KiB *(Rust N/A)* |
+| 159 | [**`rtsp-wire`**](https://github.com/Blood-Libs/rtsp-wire) | `v0.1.0` | `github:Blood-Libs/rtsp-wire@v0.1.0 --name rtsp_wire` | `rtsp-types` 0.2.0 | MIT | **Blood 2.06×** | 3.9 KiB (-96%) |
 
-## Headline Benchmark Findings (All 148 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
+## Headline Benchmark Findings (All 159 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
 
-- **Native x86_64 speed:** Blood wins **142/148** overall (geometric mean: **Blood 2.52× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
-- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 148/148 (100%)** vs **Rust 129/148 (87%)** — 19 Rust crates require `wasm-bindgen` / fail freestanding. On the 129 shared WASM pairs, Blood wins **114/129** (geometric mean: **Blood 2.10× faster**).
-- **Binary & WASM size:** Blood is smaller on **145/148 native ELFs** (**-55%** geometric mean) and **112/129 shared WASM modules** (**-51%** geometric mean on `size + wasm-opt -Oz` gzip, down to `3.0 KiB` (`fix-protocol`), `3.2 KiB` (`coap-wire`), `3.6 KiB` (`las-lidar`)).
-- **Peak RSS:** Blood uses less memory on **141/148** libraries (**-24%** geometric mean).
+- **Native x86_64 speed:** Blood wins **153/159** overall (geometric mean: **Blood 2.48× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
+- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 159/159 (100%)** vs **Rust 138/159 (87%)** — 21 Rust crates require `wasm-bindgen` / fail freestanding. On the 138 shared WASM pairs, Blood wins **123/138** (geometric mean: **Blood 2.10× faster**).
+- **Binary & WASM size:** Blood is smaller on **156/159 native ELFs** (**-55%** geometric mean) and **121/138 shared WASM modules** (**-53%** geometric mean on `size + wasm-opt -Oz` gzip, down to `3.0 KiB` (`fix-protocol`), `3.2 KiB` (`coap-wire`), `3.6 KiB` (`las-lidar`)).
+- **Peak RSS:** Blood uses less memory on **152/159** libraries (**-24%** geometric mean).
 
 See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, `v0.1.0 → v0.2.0` evolution, methodology, honest caveats, anti-cheat checksums, and Docker reproduction commands.
