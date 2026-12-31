@@ -2,7 +2,7 @@
 
 Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of foundational open-source libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
 
-- **290 libraries** · `3,174` `.blood` files · **`1,754,147` LOC** · **`10,649/10,649` native LLVM tests passing** (`407.6s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
+- **300 libraries** · `3,263` `.blood` files · **`1,802,402` LOC** · **`11,024/11,024` native LLVM tests passing** (`415.9s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
 - **Reproducible benchmarks vs Rust `1.101`** (Native x86_64 + WASM32 + size + RSS + FNV-1a parity): [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks).
 
 ## Packages
@@ -297,14 +297,24 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of founda
 | 286 | [**`eth-ssz`**](https://github.com/Blood-Libs/eth-ssz) | `v0.1.0` | `github:Blood-Libs/eth-ssz@v0.1.0 --name eth_ssz` | `ssz_rs` 0.9.0 | Apache-2.0 | **Blood 5.22×** | 10.8 KiB (-62%) |
 | 287 | [**`garmin-fit`**](https://github.com/Blood-Libs/garmin-fit) | `v0.1.0` | `github:Blood-Libs/garmin-fit@v0.1.0 --name garmin_fit` | `fitparser` 0.12.0 | MIT | **Blood 12.83×** | 9.6 KiB *(Rust N/A)* |
 | 288 | [**`zxcvbn`**](https://github.com/Blood-Libs/zxcvbn) | `v0.1.0` | `github:Blood-Libs/zxcvbn@v0.1.0` | `zxcvbn` 3.1.2 | MIT | **Blood 5.24×** | 552.9 KiB *(Rust N/A)* |
-| 289 | [**`eth-abi`**](https://github.com/Blood-Libs/eth-abi) | `v0.1.0` | `github:Blood-Libs/eth-abi@v0.1.0 --name eth_abi` | upstream Rust crate | Apache-2.0 | **Blood 2.27×** | 14.7 KiB (-42%) |
+| 289 | [**`eth-abi`**](https://github.com/Blood-Libs/eth-abi) | `v0.1.0` | `github:Blood-Libs/eth-abi@v0.1.0 --name eth_abi` | `ethabi` 18.0.0 | Apache-2.0 | **Blood 2.27×** | 14.7 KiB (-42%) |
 | 290 | [**`content-disposition`**](https://github.com/Blood-Libs/content-disposition) | `v0.1.0` | `github:Blood-Libs/content-disposition@v0.1.0 --name content_disposition` | `content_disposition` 0.4.0 | MIT | **Blood 3.21×** | 10.0 KiB (-94%) |
+| 291 | [**`bip32-hd`**](https://github.com/Blood-Libs/bip32-hd) | `v0.1.0` | `github:Blood-Libs/bip32-hd@v0.1.0 --name bip32_hd` | `bip32` 0.6.1 | Apache-2.0 | **Blood 3.64×** | 49.7 KiB (-16%) |
+| 292 | [**`git-url-parse`**](https://github.com/Blood-Libs/git-url-parse) | `v0.1.0` | `github:Blood-Libs/git-url-parse@v0.1.0 --name git_url_parse` | `git-url-parse` 0.6.0 | MIT | **Blood 11.71×** | 6.1 KiB (-94%) |
+| 293 | [**`cookie`**](https://github.com/Blood-Libs/cookie) | `v0.1.0` | `github:Blood-Libs/cookie@v0.1.0` | `cookie` 0.18.4 | MIT | **Blood 2.18×** | 27.1 KiB (-31%) |
+| 294 | [**`mediatype`**](https://github.com/Blood-Libs/mediatype) | `v0.1.0` | `github:Blood-Libs/mediatype@v0.1.0` | `mediatype` 0.23.0 | MIT | **Blood 2.40×** | 7.4 KiB (-59%) |
+| 295 | [**`pem-rfc7468`**](https://github.com/Blood-Libs/pem-rfc7468) | `v0.1.0` | `github:Blood-Libs/pem-rfc7468@v0.1.0 --name pem_rfc7468` | `pem` 4.0.1 | MIT | **Blood 3.03×** | 10.1 KiB (-39%) |
+| 296 | [**`asn1-der`**](https://github.com/Blood-Libs/asn1-der) | `v0.1.0` | `github:Blood-Libs/asn1-der@v0.1.0 --name asn1_der` | `der` 0.8.3 | Apache-2.0 | **Blood 1.65×** | 18.4 KiB (-60%) |
+| 297 | [**`strsim`**](https://github.com/Blood-Libs/strsim) | `v0.1.0` | `github:Blood-Libs/strsim@v0.1.0` | `strsim` 0.11.1 | MIT | **Blood 3.33×** | 22.7 KiB (+66%) |
+| 298 | [**`glob-match`**](https://github.com/Blood-Libs/glob-match) | `v0.1.0` | `github:Blood-Libs/glob-match@v0.1.0 --name glob_match` | `glob-match` 0.2.1 | MIT | **Blood 2.04×** | 7.8 KiB (-22%) |
+| 299 | [**`unicode-bidi`**](https://github.com/Blood-Libs/unicode-bidi) | `v0.1.0` | `github:Blood-Libs/unicode-bidi@v0.1.0 --name unicode_bidi` | `unicode-bidi` 0.3.18 | Apache-2.0 | **Blood 2.52×** | 15.7 KiB (-53%) |
+| 300 | [**`aho-corasick`**](https://github.com/Blood-Libs/aho-corasick) | `v0.1.0` | `github:Blood-Libs/aho-corasick@v0.1.0 --name aho_corasick` | `aho-corasick` 1.1.5 | MIT | **Blood 1.35×** | 21.6 KiB (-58%) |
 
-## Headline Benchmark Findings (All 290 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
+## Headline Benchmark Findings (All 300 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
 
-- **Native x86_64 speed:** Blood wins **273/290** overall (geometric mean: **Blood 2.64× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
-- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 290/290 (100%)** vs **Rust 252/290 (87%)** — 38 Rust crates require `wasm-bindgen` / fail freestanding. On the 252 shared WASM pairs, Blood wins **234/252** (geometric mean: **Blood 2.49× faster**).
-- **Binary & WASM size:** Blood is smaller on **287/290 native ELFs** (**-58%** geometric mean) and **235/252 shared WASM modules** (**-63%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`fastcgi-wire`)).
-- **Peak RSS:** Blood uses less memory on **281/290** libraries (**-28%** geometric mean).
+- **Native x86_64 speed:** Blood wins **283/300** overall (geometric mean: **Blood 2.65× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
+- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 300/300 (100%)** vs **Rust 262/300 (87%)** — 38 Rust crates require `wasm-bindgen` / fail freestanding. On the 262 shared WASM pairs, Blood wins **244/262** (geometric mean: **Blood 2.51× faster**).
+- **Binary & WASM size:** Blood is smaller on **297/300 native ELFs** (**-58%** geometric mean) and **244/262 shared WASM modules** (**-62%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`fastcgi-wire`)).
+- **Peak RSS:** Blood uses less memory on **291/300** libraries (**-27%** geometric mean).
 
 See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, `v0.1.0 → v0.2.0` evolution, methodology, honest caveats, anti-cheat checksums, and Docker reproduction commands.
