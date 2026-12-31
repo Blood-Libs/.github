@@ -2,7 +2,7 @@
 
 Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of foundational open-source libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
 
-- **250 libraries** · `2,841` `.blood` files · **`1,571,230` LOC** · **`8,323/8,323` native LLVM tests passing** (`362.8s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
+- **260 libraries** · `2,925` `.blood` files · **`1,616,285` LOC** · **`8,821/8,821` native LLVM tests passing** (`375.4s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
 - **Reproducible benchmarks vs Rust `1.101`** (Native x86_64 + WASM32 + size + RSS + FNV-1a parity): [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks).
 
 ## Packages
@@ -259,12 +259,22 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of founda
 | 248 | [**`oci-spec`**](https://github.com/Blood-Libs/oci-spec) | `v0.1.0` | `github:Blood-Libs/oci-spec@v0.1.0 --name oci_spec` | `oci-spec` 0.10.0 | Apache-2.0 | **Blood 1.20×** | 22.9 KiB (-94%) |
 | 249 | [**`git-mailmap`**](https://github.com/Blood-Libs/git-mailmap) | `v0.1.0` | `github:Blood-Libs/git-mailmap@v0.1.0 --name git_mailmap` | `gix-mailmap` 0.36.2 + `gix-actor` 0.45.0 | Apache-2.0 | **Blood 1.89×** | 8.5 KiB (-82%) |
 | 250 | [**`proguard-map`**](https://github.com/Blood-Libs/proguard-map) | `v0.1.0` | `github:Blood-Libs/proguard-map@v0.1.0 --name proguard_map` | `proguard` 5.10.5 | Apache-2.0 | **Blood 2.96×** | 36.1 KiB (-36%) |
+| 251 | [**`grok-patterns`**](https://github.com/Blood-Libs/grok-patterns) | `v0.1.0` | `github:Blood-Libs/grok-patterns@v0.1.0 --name grok_patterns` | `grok` 2.4.1 | Apache-2.0 | Rust 2.02× | 159.5 KiB (-52%) |
+| 252 | [**`devicetree-fdt`**](https://github.com/Blood-Libs/devicetree-fdt) | `v0.1.0` | `github:Blood-Libs/devicetree-fdt@v0.1.0 --name devicetree_fdt` | `fdt-rs` 0.4.5 + `vm-fdt` 0.3.0 | Apache-2.0 | **Blood 1.30×** | 13.8 KiB (-44%) |
+| 253 | [**`smbios-dmi`**](https://github.com/Blood-Libs/smbios-dmi) | `v0.1.0` | `github:Blood-Libs/smbios-dmi@v0.1.0 --name smbios_dmi` | `smbios-lib` 0.9.4 | MIT | **Blood 4.16×** | 5.7 KiB (-73%) |
+| 254 | [**`netrc-auth`**](https://github.com/Blood-Libs/netrc-auth) | `v0.1.0` | `github:Blood-Libs/netrc-auth@v0.1.0 --name netrc_auth` | `netrc-rs` 0.1.2 | Apache-2.0 | **Blood 5.67×** | 7.8 KiB (-28%) |
+| 255 | [**`mavlink-wire`**](https://github.com/Blood-Libs/mavlink-wire) | `v0.1.0` | `github:Blood-Libs/mavlink-wire@v0.1.0 --name mavlink_wire` | `mavlink` 0.21.1 | Apache-2.0 | **Blood 1.43×** | 5.3 KiB (-90%) |
+| 256 | [**`logfmt-kv`**](https://github.com/Blood-Libs/logfmt-kv) | `v0.1.0` | `github:Blood-Libs/logfmt-kv@v0.1.0 --name logfmt_kv` | `logfmt` 0.0.2 | MIT | **Blood 4.82×** | 7.1 KiB (-9%) |
+| 257 | [**`deb822-dpkg`**](https://github.com/Blood-Libs/deb822-dpkg) | `v0.1.0` | `github:Blood-Libs/deb822-dpkg@v0.1.0 --name deb822_dpkg` | `deb822-lossless` 0.5.21 + `debversion` 0.5.7 | Apache-2.0 | **Blood 6.88×** | 9.0 KiB (-97%) |
+| 258 | [**`ublox-ubx`**](https://github.com/Blood-Libs/ublox-ubx) | `v0.1.0` | `github:Blood-Libs/ublox-ubx@v0.1.0 --name ublox_ubx` | `ublox` 0.10.0 | MIT | **Blood 1.28×** | 5.9 KiB (-65%) |
+| 259 | [**`edid-display`**](https://github.com/Blood-Libs/edid-display) | `v0.1.0` | `github:Blood-Libs/edid-display@v0.1.0 --name edid_display` | `edid` 0.3.0 | MIT | **Blood 2.44×** | 3.6 KiB *(Rust N/A)* |
+| 260 | [**`someip-wire`**](https://github.com/Blood-Libs/someip-wire) | `v0.1.0` | `github:Blood-Libs/someip-wire@v0.1.0 --name someip_wire` | `someip_parse` 0.7.2 | Apache-2.0 | **Blood 1.09×** | 5.0 KiB (-60%) |
 
-## Headline Benchmark Findings (All 250 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
+## Headline Benchmark Findings (All 260 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
 
-- **Native x86_64 speed:** Blood wins **236/250** overall (geometric mean: **Blood 2.53× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
-- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 250/250 (100%)** vs **Rust 217/250 (87%)** — 33 Rust crates require `wasm-bindgen` / fail freestanding. On the 217 shared WASM pairs, Blood wins **201/217** (geometric mean: **Blood 2.32× faster**).
-- **Binary & WASM size:** Blood is smaller on **247/250 native ELFs** (**-57%** geometric mean) and **200/217 shared WASM modules** (**-61%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`fastcgi-wire`)).
-- **Peak RSS:** Blood uses less memory on **242/250** libraries (**-27%** geometric mean).
+- **Native x86_64 speed:** Blood wins **245/260** overall (geometric mean: **Blood 2.51× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
+- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 260/260 (100%)** vs **Rust 226/260 (87%)** — 34 Rust crates require `wasm-bindgen` / fail freestanding. On the 226 shared WASM pairs, Blood wins **209/226** (geometric mean: **Blood 2.32× faster**).
+- **Binary & WASM size:** Blood is smaller on **257/260 native ELFs** (**-57%** geometric mean) and **209/226 shared WASM modules** (**-62%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`fastcgi-wire`)).
+- **Peak RSS:** Blood uses less memory on **252/260** libraries (**-27%** geometric mean).
 
 See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, `v0.1.0 → v0.2.0` evolution, methodology, honest caveats, anti-cheat checksums, and Docker reproduction commands.
