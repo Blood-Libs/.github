@@ -2,7 +2,7 @@
 
 Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of foundational open-source libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
 
-- **280 libraries** · `3,093` `.blood` files · **`1,709,837` LOC** · **`9,979/9,979` native LLVM tests passing** (`396.4s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
+- **290 libraries** · `3,174` `.blood` files · **`1,754,147` LOC** · **`10,649/10,649` native LLVM tests passing** (`407.6s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
 - **Reproducible benchmarks vs Rust `1.101`** (Native x86_64 + WASM32 + size + RSS + FNV-1a parity): [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks).
 
 ## Packages
@@ -289,12 +289,22 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of founda
 | 278 | [**`deunicode`**](https://github.com/Blood-Libs/deunicode) | `v0.1.0` | `github:Blood-Libs/deunicode@v0.1.0` | `deunicode` 1.6.2 | MIT | **Blood 1.79×** | 165.8 KiB (-2%) |
 | 279 | [**`snowball-stemmer`**](https://github.com/Blood-Libs/snowball-stemmer) | `v0.1.0` | `github:Blood-Libs/snowball-stemmer@v0.1.0 --name snowball_stemmer` | `rust-stemmers` 2.0.0 | MIT | Rust 1.05× | 17.4 KiB (-35%) |
 | 280 | [**`cvss-score`**](https://github.com/Blood-Libs/cvss-score) | `v0.1.0` | `github:Blood-Libs/cvss-score@v0.1.0 --name cvss_score` | `cvss` 3.0.0 | Apache-2.0 | **Blood 10.25×** | 13.8 KiB (-57%) |
+| 281 | [**`whatlang`**](https://github.com/Blood-Libs/whatlang) | `v0.1.0` | `github:Blood-Libs/whatlang@v0.1.0` | `whatlang` 0.18.0 | MIT | **Blood 6.60×** | 62.5 KiB (-13%) |
+| 282 | [**`ssri-integrity`**](https://github.com/Blood-Libs/ssri-integrity) | `v0.1.0` | `github:Blood-Libs/ssri-integrity@v0.1.0 --name ssri_integrity` | `ssri` 9.2.0 | Apache-2.0 | **Blood 1.28×** | 24.6 KiB (-36%) |
+| 283 | [**`eui48-mac`**](https://github.com/Blood-Libs/eui48-mac) | `v0.1.0` | `github:Blood-Libs/eui48-mac@v0.1.0 --name eui48_mac` | `eui48` 1.1.0 | MIT | **Blood 369.28×** | 3.7 KiB (-99%) |
+| 284 | [**`osc-wire`**](https://github.com/Blood-Libs/osc-wire) | `v0.1.0` | `github:Blood-Libs/osc-wire@v0.1.0 --name osc_wire` | `rosc` 0.11.4 | MIT | **Blood 3.38×** | 8.9 KiB (-37%) |
+| 285 | [**`sqids`**](https://github.com/Blood-Libs/sqids) | `v0.1.0` | `github:Blood-Libs/sqids@v0.1.0` | `sqids` 0.4.2 | MIT | **Blood 3.56×** | 9.0 KiB (-82%) |
+| 286 | [**`eth-ssz`**](https://github.com/Blood-Libs/eth-ssz) | `v0.1.0` | `github:Blood-Libs/eth-ssz@v0.1.0 --name eth_ssz` | `ssz_rs` 0.9.0 | Apache-2.0 | **Blood 5.22×** | 10.8 KiB (-62%) |
+| 287 | [**`garmin-fit`**](https://github.com/Blood-Libs/garmin-fit) | `v0.1.0` | `github:Blood-Libs/garmin-fit@v0.1.0 --name garmin_fit` | `fitparser` 0.12.0 | MIT | **Blood 12.83×** | 9.6 KiB *(Rust N/A)* |
+| 288 | [**`zxcvbn`**](https://github.com/Blood-Libs/zxcvbn) | `v0.1.0` | `github:Blood-Libs/zxcvbn@v0.1.0` | `zxcvbn` 3.1.2 | MIT | **Blood 5.24×** | 552.9 KiB *(Rust N/A)* |
+| 289 | [**`eth-abi`**](https://github.com/Blood-Libs/eth-abi) | `v0.1.0` | `github:Blood-Libs/eth-abi@v0.1.0 --name eth_abi` | upstream Rust crate | Apache-2.0 | **Blood 2.27×** | 14.7 KiB (-42%) |
+| 290 | [**`content-disposition`**](https://github.com/Blood-Libs/content-disposition) | `v0.1.0` | `github:Blood-Libs/content-disposition@v0.1.0 --name content_disposition` | `content_disposition` 0.4.0 | MIT | **Blood 3.21×** | 10.0 KiB (-94%) |
 
-## Headline Benchmark Findings (All 280 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
+## Headline Benchmark Findings (All 290 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
 
-- **Native x86_64 speed:** Blood wins **263/280** overall (geometric mean: **Blood 2.56× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
-- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 280/280 (100%)** vs **Rust 244/280 (87%)** — 36 Rust crates require `wasm-bindgen` / fail freestanding. On the 244 shared WASM pairs, Blood wins **226/244** (geometric mean: **Blood 2.41× faster**).
-- **Binary & WASM size:** Blood is smaller on **277/280 native ELFs** (**-58%** geometric mean) and **227/244 shared WASM modules** (**-62%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`fastcgi-wire`)).
-- **Peak RSS:** Blood uses less memory on **271/280** libraries (**-27%** geometric mean).
+- **Native x86_64 speed:** Blood wins **273/290** overall (geometric mean: **Blood 2.64× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
+- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 290/290 (100%)** vs **Rust 252/290 (87%)** — 38 Rust crates require `wasm-bindgen` / fail freestanding. On the 252 shared WASM pairs, Blood wins **234/252** (geometric mean: **Blood 2.49× faster**).
+- **Binary & WASM size:** Blood is smaller on **287/290 native ELFs** (**-58%** geometric mean) and **235/252 shared WASM modules** (**-63%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`fastcgi-wire`)).
+- **Peak RSS:** Blood uses less memory on **281/290** libraries (**-28%** geometric mean).
 
 See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, `v0.1.0 → v0.2.0` evolution, methodology, honest caveats, anti-cheat checksums, and Docker reproduction commands.
