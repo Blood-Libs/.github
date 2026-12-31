@@ -2,7 +2,7 @@
 
 Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of foundational open-source libraries for the [Blood](https://github.com/anomalyco/blood) programming language — tested in CI on both the BIR VM and native LLVM x86_64, and compiled cleanly to freestanding `wasm32-unknown-unknown` with **0 host imports**.
 
-- **212 libraries** · `2,467` `.blood` files · **`1,368,912` LOC** · **`6,854/6,854` native LLVM tests passing** (`323.3s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
+- **220 libraries** · `2,550` `.blood` files · **`1,413,807` LOC** · **`7,115/7,115` native LLVM tests passing** (`331.4s` total) · `0` lint findings · `0 unsafe` · `caps: []`.
 - **Reproducible benchmarks vs Rust `1.101`** (Native x86_64 + WASM32 + size + RSS + FNV-1a parity): [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks).
 
 ## Packages
@@ -221,12 +221,20 @@ Independent, capability-free (**`caps: []`**), zero-**`unsafe`** ports of founda
 | 210 | [**`beancount`**](https://github.com/Blood-Libs/beancount) | `v0.1.0` | `github:Blood-Libs/beancount@v0.1.0` | `beancount-parser` 2.6.0 + `rust_decimal` 1 | MIT | **Blood 5.92×** | 18.8 KiB (-67%) |
 | 211 | [**`android-dex`**](https://github.com/Blood-Libs/android-dex) | `v0.1.0` | `github:Blood-Libs/android-dex@v0.1.0 --name android_dex` | `letmutx/dex-parser`@4902c0d6 | MIT | **Blood 2.52×** | 7.0 KiB (-82%) |
 | 212 | [**`xdr-rpc`**](https://github.com/Blood-Libs/xdr-rpc) | `v0.1.0` | `github:Blood-Libs/xdr-rpc@v0.1.0 --name xdr_rpc` | `xdr-codec` 0.4.4 | Apache-2.0 | **Blood 3.26×** | 8.3 KiB (-78%) |
+| 213 | [**`kerberos-wire`**](https://github.com/Blood-Libs/kerberos-wire) | `v0.1.0` | `github:Blood-Libs/kerberos-wire@v0.1.0 --name kerberos_wire` | `picky-krb` 0.14.0 + `picky-asn1` 0.10 + `picky-asn1-der` 0.5 | Apache-2.0 | **Blood 4.14×** | 12.6 KiB (-77%) |
+| 214 | [**`editorconfig`**](https://github.com/Blood-Libs/editorconfig) | `v0.1.0` | `github:Blood-Libs/editorconfig@v0.1.0` | `ec4rs` 1.2.0 | Apache-2.0 | **Blood 43.94×** | 11.0 KiB (-72%) |
+| 215 | [**`erlang-etf`**](https://github.com/Blood-Libs/erlang-etf) | `v0.1.0` | `github:Blood-Libs/erlang-etf@v0.1.0 --name erlang_etf` | `eetf` 0.12.0 + `num-bigint` 0.4 | MIT | **Blood 6.97×** | 25.2 KiB (-50%) |
+| 216 | [**`mobi-ebook`**](https://github.com/Blood-Libs/mobi-ebook) | `v0.1.0` | `github:Blood-Libs/mobi-ebook@v0.1.0 --name mobi_ebook` | `mobi` 0.8.0 | MIT | **Blood 1.44×** | 11.9 KiB (-63%) |
+| 217 | [**`ntfs-image`**](https://github.com/Blood-Libs/ntfs-image) | `v0.1.0` | `github:Blood-Libs/ntfs-image@v0.1.0 --name ntfs_image` | `ntfs` 0.4.0 + `binrw` 0.11 | Apache-2.0 | **Blood 1.09×** | 9.5 KiB (-73%) |
+| 218 | [**`rtf-doc`**](https://github.com/Blood-Libs/rtf-doc) | `v0.1.0` | `github:Blood-Libs/rtf-doc@v0.1.0 --name rtf_doc` | `rtf-parser` 0.5.0 | MIT | **Blood 2.48×** | 14.0 KiB (-50%) |
+| 219 | [**`ssh-config`**](https://github.com/Blood-Libs/ssh-config) | `v0.1.0` | `github:Blood-Libs/ssh-config@v0.1.0 --name ssh_config` | `ssh2-config` 0.10.0 | MIT | **Blood 11.79×** | 32.9 KiB *(Rust N/A)* |
+| 220 | [**`lha-archive`**](https://github.com/Blood-Libs/lha-archive) | `v0.1.0` | `github:Blood-Libs/lha-archive@v0.1.0 --name lha_archive` | `delharc` 0.8.1 | Apache-2.0 | **Blood 2.33×** | 12.5 KiB (-21%) |
 
-## Headline Benchmark Findings (All 212 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
+## Headline Benchmark Findings (All 220 Libraries · Blood `v0.0.26` vs Rust `1.101`, Ryzen 9 9950X3D)
 
-- **Native x86_64 speed:** Blood wins **199/212** overall (geometric mean: **Blood 2.39× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
-- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 212/212 (100%)** vs **Rust 183/212 (86%)** — 29 Rust crates require `wasm-bindgen` / fail freestanding. On the 183 shared WASM pairs, Blood wins **167/183** (geometric mean: **Blood 2.18× faster**).
-- **Binary & WASM size:** Blood is smaller on **209/212 native ELFs** (**-56%** geometric mean) and **166/183 shared WASM modules** (**-59%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`netlink-wire`)).
-- **Peak RSS:** Blood uses less memory on **205/212** libraries (**-25%** geometric mean).
+- **Native x86_64 speed:** Blood wins **207/220** overall (geometric mean: **Blood 2.44× faster**). Across the 14 optimized `v0.2.0` Wave 1 libraries, Blood wins **14/14** (**Blood 2.03× faster** geometric mean — a **2.44×** speedup over `v0.1.0`!).
+- **Freestanding `wasm32-unknown-unknown` (0 host imports):** **Blood 220/220 (100%)** vs **Rust 190/220 (86%)** — 30 Rust crates require `wasm-bindgen` / fail freestanding. On the 190 shared WASM pairs, Blood wins **174/190** (geometric mean: **Blood 2.23× faster**).
+- **Binary & WASM size:** Blood is smaller on **217/220 native ELFs** (**-56%** geometric mean) and **173/190 shared WASM modules** (**-59%** geometric mean on `size + wasm-opt -Oz` gzip, down to `2.2 KiB` (`spirv-wire`), `2.3 KiB` (`ntp-wire`), `2.4 KiB` (`netlink-wire`)).
+- **Peak RSS:** Blood uses less memory on **213/220** libraries (**-25%** geometric mean).
 
 See [`Blood-Libs/benchmarks`](https://github.com/Blood-Libs/benchmarks) for the full report, `v0.1.0 → v0.2.0` evolution, methodology, honest caveats, anti-cheat checksums, and Docker reproduction commands.
