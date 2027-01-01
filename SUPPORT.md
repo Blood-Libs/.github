@@ -12,3 +12,9 @@
 3. **Compiler bugs vs library bugs:** Check whether the issue reproduces on `blood check` / `--engine vm` / `--engine native`. Compiler issues belong on [`anomalyco/blood`](https://github.com/anomalyco/blood/issues); library behavior or parity bugs belong in the corresponding `Blood-Libs/<repo>` issue tracker.
 
 For security issues, see [`SECURITY.md`](SECURITY.md).
+
+<!-- blood-libs:sponsor:start -->
+## Sponsorship
+
+Blood-Libs libraries, CI infrastructure, and benchmark suites are maintained and sponsored by [Nerd Ofertas](https://nerdofertas.com/sobre).
+<!-- blood-libs:sponsor:end -->

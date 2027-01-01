@@ -14,6 +14,7 @@
   <img src="https://raw.githubusercontent.com/Blood-Libs/.github/main/assets/badges/wasm-freestanding.svg" alt="wasm32 0 host imports">
   <img src="https://raw.githubusercontent.com/Blood-Libs/.github/main/assets/badges/tests-12050.svg" alt="12,050 LLVM tests passing">
   <img src="https://raw.githubusercontent.com/Blood-Libs/.github/main/assets/badges/license-mit-apache.svg" alt="MIT / Apache-2.0">
+  <a href="https://nerdofertas.com/sobre"><img src="https://raw.githubusercontent.com/Blood-Libs/.github/main/assets/badges/sponsor-nerd-ofertas.svg" alt="sponsor: Nerd Ofertas"></a>
 </p>
 
 <p align="center">
@@ -100,3 +101,19 @@ A complete Markdown index of all 347 packages (including 7 new Wave 41 ports pen
 
 - [`CONTRIBUTING.md`](https://github.com/Blood-Libs/.github/blob/main/CONTRIBUTING.md) · [`SECURITY.md`](https://github.com/Blood-Libs/.github/blob/main/SECURITY.md) · [`CODE_OF_CONDUCT.md`](https://github.com/Blood-Libs/.github/blob/main/CODE_OF_CONDUCT.md) · [`SUPPORT.md`](https://github.com/Blood-Libs/.github/blob/main/SUPPORT.md)
 - Each library carries its own `LICENSE` (`MIT`, `Apache-2.0`, or `Unlicense`) and `NOTICE.md` documenting the exact upstream repository and commit SHA studied.
+
+<!-- blood-libs:sponsor:start -->
+## Sponsor & Maintainer
+
+<p align="center">
+  <a href="https://nerdofertas.com/sobre">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Blood-Libs/.github/main/assets/sponsor-card-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Blood-Libs/.github/main/assets/sponsor-card-light.svg">
+      <img alt="Sponsor and Maintainer: Nerd Ofertas (nerdofertas.com)" src="https://raw.githubusercontent.com/Blood-Libs/.github/main/assets/sponsor-card-light.svg" width="100%">
+    </picture>
+  </a>
+</p>
+
+Blood-Libs is an open-source collection of 347 pure-Blood libraries and benchmarks maintained and sponsored by [Nerd Ofertas](https://nerdofertas.com/sobre) ([nerdofertas.com](https://nerdofertas.com/)).
+<!-- blood-libs:sponsor:end -->
