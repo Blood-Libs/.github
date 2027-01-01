@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a parsing, parity, test, WASM32, or performance bug in a Blood-Libs package.
+labels: ["bug"]
+body:
+  - type: input
+    id: pkg
+    attributes:
+      label: Package and version/tag
+      placeholder: "e.g. sqlparser @ v0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: blood
+    attributes:
+      label: Blood compiler version
+      placeholder: "e.g. blood 0.0.26 (#9278c48e)"
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target / Engine
+      options:
+        - BIR VM (--engine vm)
+        - Native LLVM x86_64 (--engine native)
+        - Freestanding wasm32-unknown-unknown
+        - Build / blood check / blood lint
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproducer
+      description: Paste the smallest Blood snippet or input bytes that trigger the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+      description: Include upstream reference behavior if this is a parity discrepancy.
+    validations:
+      required: true

@@ -1,0 +1,30 @@
+name: Library Request
+description: Propose a new pure-Blood (caps: [], 0 unsafe, freestanding wasm32) library port.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream crate / spec / RFC
+      placeholder: "e.g. serde_yaml, RFC 9110, etc."
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Upstream license
+      placeholder: "MIT, Apache-2.0, BSD-3-Clause, Unlicense..."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this library fits Blood-Libs
+      description: Explain how it works cleanly with caps: [] (no filesystem/network I/O in core) and freestanding wasm32.
+    validations:
+      required: true
+  - type: textarea
+    id: bench
+    attributes:
+      label: Suggested benchmark workload
+      description: Optional real-world fixture/operation to compare against upstream Rust with FNV-1a parity.
